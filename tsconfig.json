@@ -6,10 +6,5 @@
     "target": "ES2022",
     "skipLibCheck": true,
     "strictNullChecks": true
-  },
-  "type": "module",
-  "scripts": {
-    "dev": "vite dev",
-    "build": "vite build"
   }
 }
