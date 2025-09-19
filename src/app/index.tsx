@@ -2,6 +2,9 @@
 import * as fs from 'node:fs'
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { Icon } from '../components/ui/Icon'
+
+
 
 const filePath = 'count.txt'
 
@@ -34,7 +37,11 @@ function Home() {
   const state = Route.useLoaderData()
 
   return (
-    <button
+   <div className='p-8'>
+
+    <h1 className="text-4xl">Counter</h1>
+
+     <button
       type="button"
       onClick={() => {
         updateCount({ data: 1 }).then(() => {
@@ -44,5 +51,8 @@ function Home() {
     >
       Add 1 to {state}?
     </button>
+    {/* <HomeIcon height={30} width={30} className="size-5 text-blue-500" /> */}
+    <Icon name="home" height={30} width={30} className="size-5 text-green-500" />
+   </div>
   )
 }
