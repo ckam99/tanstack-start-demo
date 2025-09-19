@@ -3,6 +3,7 @@ import * as fs from 'node:fs'
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { Icon } from '../components/ui/Icon'
+import { Button } from '@/components/ui/button'
 
 
 
@@ -51,6 +52,7 @@ function Home() {
     >
       Add 1 to {state}?
     </button>
+     <Button>Click me</Button>
     {/* <HomeIcon height={30} width={30} className="size-5 text-blue-500" /> */}
     <Icon name="home" height={30} width={30} className="size-5 text-green-500" />
    </div>

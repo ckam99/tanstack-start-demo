@@ -26,6 +26,7 @@ export const Route = createRootRoute({
      links: [{ rel: 'stylesheet', href: appCss }],
   }),
   component: RootComponent,
+  notFoundComponent: () => <div>404!</div>,
 })
 
 function RootComponent() {
