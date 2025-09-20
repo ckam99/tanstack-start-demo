@@ -6,6 +6,7 @@ import {
   createRootRoute,
   HeadContent,
   Scripts,
+  Link,
 } from '@tanstack/react-router'
 import appCss from '@/styles/app.css?url'
 
@@ -29,10 +30,29 @@ export const Route = createRootRoute({
   notFoundComponent: () => <div>404!</div>,
 })
 
+type NavLinkProps = React.ComponentProps<typeof Link>
+
+export const NavLink = (props: NavLinkProps) => <Link {...props}  activeProps={{
+            className: 'text-blue-500 font-bold',
+          }}
+          inactiveProps={{
+            className: '',
+          }}/>
+
 function RootComponent() {
   return (
     <RootDocument>
-      <Outlet />
+      <div className="flex h-screen w-screen">
+         <div className="w-[300px] h-full bg-teal-100">
+          <NavLink className="block p-4 hover:bg-teal-200" to={"/"} >Home</NavLink>
+          <NavLink className="block p-4 hover:bg-teal-200" to={"/users"} 
+         
+         
+          >Users</NavLink>
+          <NavLink className="block p-4 hover:bg-teal-200" to={"/about"} >About</NavLink>
+         </div>
+          <div className="flex-1"><Outlet /></div>
+      </div>
     </RootDocument>
   )
 }

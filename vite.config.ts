@@ -5,7 +5,6 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import svgr from "vite-plugin-svgr";
-// import createSvgSpritePlugin from "vite-plugin-svg-sprite";
 
 export default defineConfig({
   server: {
@@ -21,11 +20,6 @@ export default defineConfig({
     }),
     viteReact(),
     tailwindcss(),
-    // createSvgSpritePlugin({
-    //   symbolId: "[name]",
-    //   exportType: "react", // or 'react' or 'vue'
-    //   include: "./src/assets/icons/sprites.svg",
-    // }),
-     svgr(),
+    svgr(),
   ],
 });
