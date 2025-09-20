@@ -1,0 +1,41 @@
+gitea
+.vscode
+# Dépendances installées localement
+node_modules
+.pnp
+.pnp.js
+
+# Fichiers de logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Systèmes de contrôle de version
+.git
+.gitignore
+
+# Fichiers d'éditeur
+.DS_Store
+.idea
+.vscode
+*.swp
+
+# Build local (si tu le fais en local parfois)
+.next
+out
+
+# Environnement local
+.env*
+app.env
+
+# Tests
+coverage
+__tests__
+*.test.js
+*.spec.js
+
+# Dockerfile et docker-compose ne sont pas obligatoires dans l’image
+Dockerfile*
+docker-
+compose.yml
