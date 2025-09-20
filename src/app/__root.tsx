@@ -10,6 +10,7 @@ import {
 } from '@tanstack/react-router'
 import appCss from '@/styles/app.css?url'
 import { ErrorLayout } from '@/components/layouts/ErrorLayout';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 
 interface RootContext {
@@ -49,11 +50,14 @@ export const Route = createRootRouteWithContext<RootContext>()({
 });
 
 
+const queryClient = new QueryClient();
 
 function RootComponent() {
   return (
     <RootDocument>
-      <Outlet />
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+      </QueryClientProvider>
     </RootDocument>
   );
 }
