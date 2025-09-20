@@ -8,7 +8,7 @@ function RouteComponent() {
    return (
      <div className="flex h-screen w-screen">
        <Sidebar />
-       <div className="flex-1">
+       <div className="flex-1 flex-wrap">
          <Outlet />
        </div>
      </div>
@@ -23,6 +23,7 @@ const Sidebar = () => {
         <NavLink to={"/"}>Home</NavLink>
         <NavLink to={"/users"}>Users</NavLink>
         <NavLink to={"/about"}>About</NavLink>
+        <NavLink to={"/profile"}>Profile</NavLink>
       </div>
     </div>
   );

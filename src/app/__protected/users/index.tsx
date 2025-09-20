@@ -7,7 +7,7 @@ import { fetchUsersUseCase } from '@/features/users/usecases/fetch';
 
 
 const fetchUsers = createServerFn().handler(async () => {
-  return fetchUsersUseCase();
+  return fetchUsersUseCase({});
 });
 
 export const Route = createFileRoute("/__protected/users/")({

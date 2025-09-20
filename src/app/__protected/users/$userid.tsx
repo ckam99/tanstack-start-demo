@@ -15,7 +15,7 @@ export const Route = createFileRoute('/__protected/users/$userid')({
 const findUserById = createServerFn({ method: "GET" })
   .validator((data: string) => data)
   .handler(async (ctx) => {
-    const user = await findUserUseCase(Number(ctx.data));
+    const user = await findUserUseCase(Number(ctx.data), {});
     if (!user) {
       throw new Error("User not found");
     }

@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react'
 import {
   Outlet,
-  createRootRoute,
   createRootRouteWithContext,
   HeadContent,
   Scripts,
@@ -11,12 +10,17 @@ import {
 import appCss from '@/styles/app.css?url'
 import { ErrorLayout } from '@/components/layouts/ErrorLayout';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { loggingMiddleware } from '../midlewares/loggingMiddleware';
+import {  registerGlobalMiddleware } from '@tanstack/react-start';
 
 
 interface RootContext {
   title?: string
 }
 
+registerGlobalMiddleware({
+  middleware: [loggingMiddleware],
+})
 
 // export const Route = createRootRoute({
 export const Route = createRootRouteWithContext<RootContext>()({
