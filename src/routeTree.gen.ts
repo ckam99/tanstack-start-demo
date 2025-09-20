@@ -8,113 +8,295 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './app/__root'
-import { Route as UsersRouteImport } from './app/users'
-import { Route as AboutRouteImport } from './app/about'
-import { Route as IndexRouteImport } from './app/index'
-import { Route as UsersUserIdRouteImport } from './app/users.$userId'
+import { createFileRoute } from '@tanstack/react-router'
 
-const UsersRoute = UsersRouteImport.update({
-  id: '/users',
-  path: '/users',
+import { Route as rootRouteImport } from './app/__root'
+import { Route as AuthRouteRouteImport } from './app/auth/route'
+import { Route as _protectedRouteRouteImport } from './app/__protected/route'
+import { Route as _protectedIndexRouteImport } from './app/__protected/index'
+import { Route as Custom_customRouteImport } from './app/custom/__custom'
+import { Route as AuthSignUpRouteImport } from './app/auth/sign-up'
+import { Route as AuthSignInRouteImport } from './app/auth/sign-in'
+import { Route as _protectedAboutRouteImport } from './app/__protected/about'
+import { Route as Custom_customIndexRouteImport } from './app/custom/__custom.index'
+import { Route as _protectedUsersIndexRouteImport } from './app/__protected/users/index'
+import { Route as _protectedUsersUseridRouteImport } from './app/__protected/users/$userid'
+
+const CustomRouteImport = createFileRoute('/custom')()
+
+const CustomRoute = CustomRouteImport.update({
+  id: '/custom',
+  path: '/custom',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const _protectedRouteRoute = _protectedRouteRouteImport.update({
+  id: '/__protected',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _protectedIndexRoute = _protectedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => _protectedRouteRoute,
 } as any)
-const UsersUserIdRoute = UsersUserIdRouteImport.update({
-  id: '/$userId',
-  path: '/$userId',
-  getParentRoute: () => UsersRoute,
+const Custom_customRoute = Custom_customRouteImport.update({
+  id: '/__custom',
+  getParentRoute: () => CustomRoute,
+} as any)
+const AuthSignUpRoute = AuthSignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const AuthSignInRoute = AuthSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const _protectedAboutRoute = _protectedAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => _protectedRouteRoute,
+} as any)
+const Custom_customIndexRoute = Custom_customIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => Custom_customRoute,
+} as any)
+const _protectedUsersIndexRoute = _protectedUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => _protectedRouteRoute,
+} as any)
+const _protectedUsersUseridRoute = _protectedUsersUseridRouteImport.update({
+  id: '/users/$userid',
+  path: '/users/$userid',
+  getParentRoute: () => _protectedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/users': typeof UsersRouteWithChildren
-  '/users/$userId': typeof UsersUserIdRoute
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/about': typeof _protectedAboutRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/custom': typeof Custom_customRouteWithChildren
+  '/': typeof _protectedIndexRoute
+  '/users/$userid': typeof _protectedUsersUseridRoute
+  '/users': typeof _protectedUsersIndexRoute
+  '/custom/': typeof Custom_customIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/users': typeof UsersRouteWithChildren
-  '/users/$userId': typeof UsersUserIdRoute
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/about': typeof _protectedAboutRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/custom': typeof Custom_customIndexRoute
+  '/': typeof _protectedIndexRoute
+  '/users/$userid': typeof _protectedUsersUseridRoute
+  '/users': typeof _protectedUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/users': typeof UsersRouteWithChildren
-  '/users/$userId': typeof UsersUserIdRoute
+  '/__protected': typeof _protectedRouteRouteWithChildren
+  '/auth': typeof AuthRouteRouteWithChildren
+  '/__protected/about': typeof _protectedAboutRoute
+  '/auth/sign-in': typeof AuthSignInRoute
+  '/auth/sign-up': typeof AuthSignUpRoute
+  '/custom': typeof CustomRouteWithChildren
+  '/custom/__custom': typeof Custom_customRouteWithChildren
+  '/__protected/': typeof _protectedIndexRoute
+  '/__protected/users/$userid': typeof _protectedUsersUseridRoute
+  '/__protected/users/': typeof _protectedUsersIndexRoute
+  '/custom/__custom/': typeof Custom_customIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/users' | '/users/$userId'
+  fullPaths:
+    | '/auth'
+    | '/about'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/custom'
+    | '/'
+    | '/users/$userid'
+    | '/users'
+    | '/custom/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/users' | '/users/$userId'
-  id: '__root__' | '/' | '/about' | '/users' | '/users/$userId'
+  to:
+    | '/auth'
+    | '/about'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/custom'
+    | '/'
+    | '/users/$userid'
+    | '/users'
+  id:
+    | '__root__'
+    | '/__protected'
+    | '/auth'
+    | '/__protected/about'
+    | '/auth/sign-in'
+    | '/auth/sign-up'
+    | '/custom'
+    | '/custom/__custom'
+    | '/__protected/'
+    | '/__protected/users/$userid'
+    | '/__protected/users/'
+    | '/custom/__custom/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  UsersRoute: typeof UsersRouteWithChildren
+  _protectedRouteRoute: typeof _protectedRouteRouteWithChildren
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  CustomRoute: typeof CustomRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/users': {
-      id: '/users'
-      path: '/users'
-      fullPath: '/users'
-      preLoaderRoute: typeof UsersRouteImport
+    '/custom': {
+      id: '/custom'
+      path: '/custom'
+      fullPath: '/custom'
+      preLoaderRoute: typeof CustomRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/__protected': {
+      id: '/__protected'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof _protectedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__protected/': {
+      id: '/__protected/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _protectedIndexRouteImport
+      parentRoute: typeof _protectedRouteRoute
     }
-    '/users/$userId': {
-      id: '/users/$userId'
-      path: '/$userId'
-      fullPath: '/users/$userId'
-      preLoaderRoute: typeof UsersUserIdRouteImport
-      parentRoute: typeof UsersRoute
+    '/custom/__custom': {
+      id: '/custom/__custom'
+      path: '/custom'
+      fullPath: '/custom'
+      preLoaderRoute: typeof Custom_customRouteImport
+      parentRoute: typeof CustomRoute
+    }
+    '/auth/sign-up': {
+      id: '/auth/sign-up'
+      path: '/sign-up'
+      fullPath: '/auth/sign-up'
+      preLoaderRoute: typeof AuthSignUpRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/auth/sign-in': {
+      id: '/auth/sign-in'
+      path: '/sign-in'
+      fullPath: '/auth/sign-in'
+      preLoaderRoute: typeof AuthSignInRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/__protected/about': {
+      id: '/__protected/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof _protectedAboutRouteImport
+      parentRoute: typeof _protectedRouteRoute
+    }
+    '/custom/__custom/': {
+      id: '/custom/__custom/'
+      path: '/'
+      fullPath: '/custom/'
+      preLoaderRoute: typeof Custom_customIndexRouteImport
+      parentRoute: typeof Custom_customRoute
+    }
+    '/__protected/users/': {
+      id: '/__protected/users/'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof _protectedUsersIndexRouteImport
+      parentRoute: typeof _protectedRouteRoute
+    }
+    '/__protected/users/$userid': {
+      id: '/__protected/users/$userid'
+      path: '/users/$userid'
+      fullPath: '/users/$userid'
+      preLoaderRoute: typeof _protectedUsersUseridRouteImport
+      parentRoute: typeof _protectedRouteRoute
     }
   }
 }
 
-interface UsersRouteChildren {
-  UsersUserIdRoute: typeof UsersUserIdRoute
+interface _protectedRouteRouteChildren {
+  _protectedAboutRoute: typeof _protectedAboutRoute
+  _protectedIndexRoute: typeof _protectedIndexRoute
+  _protectedUsersUseridRoute: typeof _protectedUsersUseridRoute
+  _protectedUsersIndexRoute: typeof _protectedUsersIndexRoute
 }
 
-const UsersRouteChildren: UsersRouteChildren = {
-  UsersUserIdRoute: UsersUserIdRoute,
+const _protectedRouteRouteChildren: _protectedRouteRouteChildren = {
+  _protectedAboutRoute: _protectedAboutRoute,
+  _protectedIndexRoute: _protectedIndexRoute,
+  _protectedUsersUseridRoute: _protectedUsersUseridRoute,
+  _protectedUsersIndexRoute: _protectedUsersIndexRoute,
 }
 
-const UsersRouteWithChildren = UsersRoute._addFileChildren(UsersRouteChildren)
+const _protectedRouteRouteWithChildren = _protectedRouteRoute._addFileChildren(
+  _protectedRouteRouteChildren,
+)
+
+interface AuthRouteRouteChildren {
+  AuthSignInRoute: typeof AuthSignInRoute
+  AuthSignUpRoute: typeof AuthSignUpRoute
+}
+
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthSignInRoute: AuthSignInRoute,
+  AuthSignUpRoute: AuthSignUpRoute,
+}
+
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
+interface Custom_customRouteChildren {
+  Custom_customIndexRoute: typeof Custom_customIndexRoute
+}
+
+const Custom_customRouteChildren: Custom_customRouteChildren = {
+  Custom_customIndexRoute: Custom_customIndexRoute,
+}
+
+const Custom_customRouteWithChildren = Custom_customRoute._addFileChildren(
+  Custom_customRouteChildren,
+)
+
+interface CustomRouteChildren {
+  Custom_customRoute: typeof Custom_customRouteWithChildren
+}
+
+const CustomRouteChildren: CustomRouteChildren = {
+  Custom_customRoute: Custom_customRouteWithChildren,
+}
+
+const CustomRouteWithChildren =
+  CustomRoute._addFileChildren(CustomRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  UsersRoute: UsersRouteWithChildren,
+  _protectedRouteRoute: _protectedRouteRouteWithChildren,
+  AuthRouteRoute: AuthRouteRouteWithChildren,
+  CustomRoute: CustomRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

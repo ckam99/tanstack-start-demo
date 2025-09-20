@@ -1,11 +1,7 @@
-// src/routes/index.tsx
 import * as fs from 'node:fs'
+import DashboardOverview from '@/features/dashboard/views/DashboardOverview';
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { Icon } from '../components/ui/Icon'
-import { Button } from '@/components/ui/button'
-
-
 
 const filePath = 'count.txt'
 
@@ -28,33 +24,41 @@ const updateCount = createServerFn({ method: 'POST' })
     await fs.promises.writeFile(filePath, `${count + data}`)
   })
 
-export const Route = createFileRoute('/')({
+
+
+export const Route = createFileRoute("/__protected/")({
   component: Home,
   loader: async () => await getCount(),
-})
+  head: () => {
+    return {
+      meta: [
+        {
+          title: "Dashboard ",
+        },
+        {
+          name: "description",
+          content: "TanStack Start Starter Dashboard",
+        },
+      ],
+    };
+  },
+});
+
 
 function Home() {
   const router = useRouter()
   const state = Route.useLoaderData()
 
   return (
-   <div className='p-8'>
 
-    <h1 className="text-4xl">Counter</h1>
-
-     <button
-      type="button"
-      onClick={() => {
+    <DashboardOverview  count={state} 
+     onUpdateCount={() => {
         updateCount({ data: 1 }).then(() => {
           router.invalidate()
         })
       }}
-    >
-      Add 1 to {state}?
-    </button>
-     <Button>Click me</Button>
-    {/* <HomeIcon height={30} width={30} className="size-5 text-blue-500" /> */}
-    <Icon name="home" height={30} width={30} className="size-5 text-green-500" />
-   </div>
+    />
   )
 }
+
+
