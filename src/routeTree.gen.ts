@@ -22,6 +22,7 @@ import { Route as Custom_customIndexRouteImport } from './app/custom/__custom.in
 import { Route as _protectedUsersIndexRouteImport } from './app/__protected/users/index'
 import { Route as _protectedProfileIndexRouteImport } from './app/__protected/profile/index'
 import { Route as _protectedUsersUserIdRouteImport } from './app/__protected/users/$userId'
+import { Route as _protectedProfileLogoutRouteImport } from './app/__protected/profile/logout'
 
 const CustomRouteImport = createFileRoute('/custom')()
 
@@ -83,6 +84,11 @@ const _protectedUsersUserIdRoute = _protectedUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => _protectedRouteRoute,
 } as any)
+const _protectedProfileLogoutRoute = _protectedProfileLogoutRouteImport.update({
+  id: '/profile/logout',
+  path: '/profile/logout',
+  getParentRoute: () => _protectedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/custom': typeof Custom_customRouteWithChildren
   '/': typeof _protectedIndexRoute
+  '/profile/logout': typeof _protectedProfileLogoutRoute
   '/users/$userId': typeof _protectedUsersUserIdRoute
   '/profile': typeof _protectedProfileIndexRoute
   '/users': typeof _protectedUsersIndexRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/custom': typeof Custom_customIndexRoute
   '/': typeof _protectedIndexRoute
+  '/profile/logout': typeof _protectedProfileLogoutRoute
   '/users/$userId': typeof _protectedUsersUserIdRoute
   '/profile': typeof _protectedProfileIndexRoute
   '/users': typeof _protectedUsersIndexRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/custom': typeof CustomRouteWithChildren
   '/custom/__custom': typeof Custom_customRouteWithChildren
   '/__protected/': typeof _protectedIndexRoute
+  '/__protected/profile/logout': typeof _protectedProfileLogoutRoute
   '/__protected/users/$userId': typeof _protectedUsersUserIdRoute
   '/__protected/profile/': typeof _protectedProfileIndexRoute
   '/__protected/users/': typeof _protectedUsersIndexRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/custom'
     | '/'
+    | '/profile/logout'
     | '/users/$userId'
     | '/profile'
     | '/users'
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/custom'
     | '/'
+    | '/profile/logout'
     | '/users/$userId'
     | '/profile'
     | '/users'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/custom'
     | '/custom/__custom'
     | '/__protected/'
+    | '/__protected/profile/logout'
     | '/__protected/users/$userId'
     | '/__protected/profile/'
     | '/__protected/users/'
@@ -254,12 +266,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _protectedUsersUserIdRouteImport
       parentRoute: typeof _protectedRouteRoute
     }
+    '/__protected/profile/logout': {
+      id: '/__protected/profile/logout'
+      path: '/profile/logout'
+      fullPath: '/profile/logout'
+      preLoaderRoute: typeof _protectedProfileLogoutRouteImport
+      parentRoute: typeof _protectedRouteRoute
+    }
   }
 }
 
 interface _protectedRouteRouteChildren {
   _protectedAboutRoute: typeof _protectedAboutRoute
   _protectedIndexRoute: typeof _protectedIndexRoute
+  _protectedProfileLogoutRoute: typeof _protectedProfileLogoutRoute
   _protectedUsersUserIdRoute: typeof _protectedUsersUserIdRoute
   _protectedProfileIndexRoute: typeof _protectedProfileIndexRoute
   _protectedUsersIndexRoute: typeof _protectedUsersIndexRoute
@@ -268,6 +288,7 @@ interface _protectedRouteRouteChildren {
 const _protectedRouteRouteChildren: _protectedRouteRouteChildren = {
   _protectedAboutRoute: _protectedAboutRoute,
   _protectedIndexRoute: _protectedIndexRoute,
+  _protectedProfileLogoutRoute: _protectedProfileLogoutRoute,
   _protectedUsersUserIdRoute: _protectedUsersUserIdRoute,
   _protectedProfileIndexRoute: _protectedProfileIndexRoute,
   _protectedUsersIndexRoute: _protectedUsersIndexRoute,

@@ -1,24 +1,23 @@
-import { createFileRoute, redirect, useNavigate, useSearch } from '@tanstack/react-router'
+import { createFileRoute, redirect, useRouter, useSearch } from '@tanstack/react-router'
 import { useForm } from "@tanstack/react-form";
 import { z } from 'zod';
 import { FieldInfo } from '@/components/form/form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useEffect } from 'react';
-import { checkAuthAction } from '@/features/auth/actions/auth';
 import { useLoginQuery } from '@/features/auth/hooks/auth';
 import { loginRequestSchema } from '@/features/auth/actions/login';
+import { getLoggedUserAction } from '@/features/auth/actions/auth';
 
 
 
 export const Route = createFileRoute("/auth/sign-in")({
   beforeLoad: async ({}) => {
-    const ctx = await checkAuthAction();
-    if (ctx.authenticated) {
-      throw redirect({
-        to: "/",
-      });
-    }
+     const user = await getLoggedUserAction();
+     if (user) {
+       throw redirect({
+         to: "/",
+       });
+     }
   },
    validateSearch: z.object({
     redirect: z.string().optional(),
@@ -30,17 +29,17 @@ export const Route = createFileRoute("/auth/sign-in")({
 
 function RouteComponent() {
 
- const { mutate: submitLogin, error, isError, isSuccess } = useLoginQuery();
+   const search = useSearch({ from: "/auth/sign-in" });
+   const router = useRouter();
 
- const search = useSearch({ from: "/auth/sign-in"});
- const navigate = useNavigate({from: "/auth/sign-in"})
-
-  useEffect(() => {
-    if(isSuccess){
-      const to = search.redirect || "/";
-      navigate({ to: to });
-    }
-  }, [isSuccess])
+ const queryCtx = useLoginQuery({
+   onSuccess: async () => {
+    const to = search.redirect || "/";
+    await router.invalidate()
+    router.navigate({ to: to });
+    return;
+   }
+ });
 
   const form = useForm({
     defaultValues: {
@@ -50,7 +49,7 @@ function RouteComponent() {
     validators: {
       onChange: loginRequestSchema,
     },
-    onSubmit: async ({ value }) => await submitLogin({ data: value }),
+    onSubmit: async ({ value }) => await queryCtx.mutateAsync({ data: value }),
   });
 
   return (
@@ -63,9 +62,9 @@ function RouteComponent() {
       }}
     >
       <div className="text-4xl pb-6">Sign in</div>
-      {isError && (
+      {queryCtx.isError && (
         <div className="border border-red-100 text-red-400 bg-red-50 p-4 rounded my-3">
-          {error.message}
+          {queryCtx.error.message}
         </div>
       )}
       <form.Field

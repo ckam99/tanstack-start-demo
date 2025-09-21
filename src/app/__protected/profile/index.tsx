@@ -1,6 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
-import { getAuthUserAction } from "@/features/auth/actions/auth";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useAuthUserQuery } from "@/features/auth/hooks/auth";
 
 
 
@@ -9,21 +8,14 @@ export const Route = createFileRoute("/__protected/profile/")({
 });
 
 function RouteComponent() {
-  const initialData = Route.useLoaderData();
 
-  const {
-    data: user,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
-    queryKey: ["authUser"],
-    queryFn: () => getAuthUserAction(),
-    initialData,
-  });
+  const { data: user, isLoading, isError, error } = useAuthUserQuery();
 
   if (isLoading) return <div>Loading...</div>;
   else if (isError) return <div>Error: {(error as Error).message}</div>;
 
-  return <div>{user?.email}</div>;
+  return <div className="p-5">
+    {user?.email}
+    <div> <Link to="/logout" className='text-blue-500 hover:underline'>Log out</Link></div>
+    </div>;
 }

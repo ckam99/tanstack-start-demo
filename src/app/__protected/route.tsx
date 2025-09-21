@@ -1,27 +1,46 @@
-import { checkAuthAction } from '@/features/auth/actions/auth';
+import { getLoggedUserAction } from '@/features/auth/actions/auth';
 import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
-
-
+import { User as IconUser } from "lucide-react";
 
 
 export const Route = createFileRoute("/__protected")({
   beforeLoad: async ({location}) => {
-     const ctx = await checkAuthAction();
-     if (!ctx.authenticated) {
-       throw redirect({
-         to: "/auth/sign-in",
-         search: { redirect: location.href },
-       });
-     }
+    const user = await getLoggedUserAction();
+    if (!user) {
+      throw redirect({
+        to: "/auth/sign-in",
+        search: { redirect: location.href !== "/profile" ? location.href  : "/"},
+      });
+    }
   },
   component: RouteComponent,
+  loader: async ({}) => getLoggedUserAction()
 });
 
 function RouteComponent() {
+
+  const authUser = Route.useLoaderData()
+
    return (
      <div className="flex h-screen w-screen">
        <Sidebar />
        <div className="flex-1 flex-wrap">
+         {/* TopBar */}
+         <div className="w-full flex">
+           {authUser && (
+             <div className="flex-1 flex items-center gap-5 justify-end  p-3">
+               <div className="flex items-center">
+                 <IconUser />
+                 <Link to="/profile">
+                   {authUser.name ||
+                     `${authUser.first_name} ${authUser.last_name}`}
+                 </Link>
+               </div>
+
+               <Link to="/profile/logout" className='text-blue-500 hover:underline'>Log out</Link>
+             </div>
+           )}
+         </div>
          <Outlet />
        </div>
      </div>

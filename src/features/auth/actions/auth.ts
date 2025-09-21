@@ -1,29 +1,29 @@
 import { User } from "@/features/users/models/user";
-import { Fetch, FetchOptions } from "@/lib/fetcher";
-import { authMiddleware } from "@/midlewares/authMiddleware";
+import { axios, FetchOptions } from "@/lib/axios";
+import { authMiddleware } from "@/midlewares/middleware";
 import { createServerFn } from "@tanstack/react-start";
+import { useAuthSession } from "../hooks/session";
 
 
-export const getAuthUserAction = createServerFn()
+export const getLoggedUserAction = createServerFn()
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
-    const user = await fetchAuthUserQuery({ token: context.token! });
-    return user;
-  });
-  
-export const checkAuthAction = createServerFn()
-  .middleware([authMiddleware])
-  .handler(async ({ context }) => {
-    return context;
+    return context.user;
   });
 
-export async function fetchAuthUserQuery(
+
+  export const logoutAction = createServerFn()
+    .handler(async () => {
+      const session = await useAuthSession();
+      await session.clear()
+    });
+
+export async function fetchLoggedUserQuery(
     options: FetchOptions = {}
 ): Promise<User> {
-    const user = await Fetch.get<User>(
+    const user = await axios.get<User>(
     `http://localhost:8080/users/me`,
     options
     );
-    console.log("user fetched in usecase", user);
     return user;
 }

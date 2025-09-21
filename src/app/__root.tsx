@@ -10,21 +10,23 @@ import {
 import appCss from '@/styles/app.css?url'
 import { ErrorLayout } from '@/components/layouts/ErrorLayout';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { loggingMiddleware } from '../midlewares/loggingMiddleware';
 import {  registerGlobalMiddleware } from '@tanstack/react-start';
+import { authMiddleware, loggingMiddleware } from '@/midlewares/middleware';
+import { User } from '@/features/users/models/user';
 
 
-interface RootContext {
-  title?: string
+export interface RootContext {
+  title?: string;
+  user?: User;
 }
 
 registerGlobalMiddleware({
-  middleware: [loggingMiddleware],
-})
+  middleware: [authMiddleware, loggingMiddleware],
+});
 
 // export const Route = createRootRoute({
 export const Route = createRootRouteWithContext<RootContext>()({
-  head: (ctx) => ({
+  head: () => ({
     meta: [
       {
         charSet: "utf-8",

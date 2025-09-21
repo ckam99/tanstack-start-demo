@@ -5,7 +5,7 @@ export interface FetchOptions extends RequestInit {
   method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 }
 
-export const Fetch = {
+export const axios = {
   get: <T>(url: string, options: FetchOptions = {}): Promise<T> =>
     fetcher<T>(url, { ...options, method: "GET" }),
   post: <T>(url: string, options: FetchOptions = {}): Promise<T> =>

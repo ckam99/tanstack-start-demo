@@ -1,17 +1,19 @@
-import { useMutation } from "@tanstack/react-query";
-import { redirect } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { signInAction } from "../actions/login";
+import { getLoggedUserAction } from "../actions/auth";
 
 
-export const useLoginQuery = () => {
+export const useLoginQuery = (callbacks: {onSuccess: () => Promise<void> }) => {
   return useMutation({
     mutationFn: signInAction,
-    onSuccess: (data) => {
-      localStorage.setItem("token", data.accessToken);
-      throw redirect({ to: "/" });
-    },
+    onSuccess: callbacks.onSuccess,
     onError: (error) => {
       console.error(error.message);
     },
   });
 };
+
+export const useAuthUserQuery = () => useQuery({
+    queryKey: ["authUser"],
+    queryFn: () => getLoggedUserAction(),
+});
