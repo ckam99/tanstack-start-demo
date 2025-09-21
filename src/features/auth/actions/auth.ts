@@ -1,9 +1,8 @@
 import { User } from "@/features/users/models/user";
 import { axios, FetchOptions } from "@/lib/axios";
-import { authMiddleware } from "@/midlewares/middleware";
 import { createServerFn } from "@tanstack/react-start";
 import { useAuthSession } from "../hooks/session";
-
+import { authMiddleware } from "@/midlewares/auth";
 
 export const getLoggedUserAction = createServerFn()
   .middleware([authMiddleware])
@@ -11,19 +10,14 @@ export const getLoggedUserAction = createServerFn()
     return context.user;
   });
 
-
-  export const logoutAction = createServerFn()
-    .handler(async () => {
-      const session = await useAuthSession();
-      await session.clear()
-    });
+export const logoutAction = createServerFn().handler(async () => {
+  const session = await useAuthSession();
+  await session.clear();
+});
 
 export async function fetchLoggedUserQuery(
-    options: FetchOptions = {}
+  options: FetchOptions = {}
 ): Promise<User> {
-    const user = await axios.get<User>(
-    `http://localhost:8080/users/me`,
-    options
-    );
-    return user;
+  const user = await axios.get<User>(`users/me`, options);
+  return user;
 }

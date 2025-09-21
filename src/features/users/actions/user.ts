@@ -1,26 +1,29 @@
 import { createServerFn } from "@tanstack/react-start";
-import { axios } from "@/lib/axios";
+import { axios, ResponseResult } from "@/lib/axios";
 import { User } from "../models/user";
+import { authMiddleware } from "@/midlewares/auth";
+import { AuthSession } from "@/features/auth/hooks/session";
 
 
 export const fetchUserAction = createServerFn({ method: "GET" })
-  .validator((data: number) => data)
-  .handler(async (ctx) => {
-    const user = await axios.get<User>(
-          `${process.env.API_URL}/users/${ctx.data}`,
-          {}
-    );
-    if (!user) {
-      throw new Error("User not found");
-    }
+  .validator((data: string) => data)
+  .handler(async ({context, data}) => {
+    const {token} = context as unknown as AuthSession
+    const user = await axios.get<User>(`/users/${data}`, {
+      token: token,
+    });
     return user;
   });
 
 
 export const fetchUsersAction = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const result = await axios.get<User[]>(`${process.env.API_URL}/users`, {});
-    return result
+  .middleware([authMiddleware])
+  .handler(async ({context}) => {
+    const result = await axios.get<ResponseResult<User[]>>(`/users`, {
+      credentials: 'include',
+      token: context.token,
+    });
+    return result;
   });
 
   

@@ -1,4 +1,7 @@
-
+export type ResponseResult<T> = {
+  total: number;
+  result: T;
+};
 export interface FetchOptions extends RequestInit {
   token?: string | null;
   body?: any;
@@ -18,7 +21,6 @@ export const axios = {
     fetcher<T>(url, { ...options, method: "DELETE" }),
 };
 
-
 export class ApiError extends Error {
   public status: number;
   public data?: any;
@@ -30,50 +32,53 @@ export class ApiError extends Error {
   }
 }
 
- async function fetcher<T = any>(
-   url: string,
-   options: FetchOptions = {}
- ): Promise<T> {
-   const { token, body, headers, ...rest } = options;
+async function fetcher<T = any>(
+  url: string,
+  options: FetchOptions = {}
+): Promise<T> {
+  const { token, body, headers, ...rest } = options;
 
-   const finalHeaders: HeadersInit = {
-     "Content-Type": "application/json",
-     ...(headers || {}),
-     ...(token ? { Authorization: `Bearer ${token}` } : {}),
-   };
+  const finalHeaders: HeadersInit = {
+    "Content-Type": "application/json",
+    ...(headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
 
-   const response = await fetch(url, {
-     headers: finalHeaders,
-     body: body ? JSON.stringify(body) : undefined,
-     credentials: "include",
-     ...rest,
-   });
+  let baseUrl = process.env.API_URL || "";
+  if (!url.startsWith("/")) baseUrl += "/";
+  baseUrl = `${baseUrl}${url}`;
 
-   let responseData: any = null;
+  console.log("API_URL axios", baseUrl);
 
-   const isJson = response.headers
-     .get("content-type")
-     ?.includes("application/json");
+  const response = await fetch(baseUrl, {
+    headers: finalHeaders,
+    body: body ? JSON.stringify(body) : undefined,
+    credentials: "include",
+    ...rest,
+  });
 
-   if (response.status !== 204 && isJson) {
-     try {
-       responseData = await response.json();
-     } catch (err) {
-       responseData = null;
-     }
-   }
+  let responseData: any = null;
 
-   if (!response.ok) {
-     const message =
-      // responseData?.message || response.statusText || "Erreur API inconnue";
-       responseData?.message || "Erreur API inconnue";
+  const isJson = response.headers
+    .get("content-type")
+    ?.includes("application/json");
 
-     throw new ApiError(message, response.status, responseData);
-   }
+  if (response.status !== 204 && isJson) {
+    try {
+      responseData = await response.json();
+    } catch (err) {
+      responseData = null;
+    }
+  }
 
-   if (response.status === 204) {
-     return {} as T;
-   }
+  if (!response.ok) {
+    const message = responseData?.message || "Erreur API inconnue";
+    throw new ApiError(message, response.status, responseData);
+  }
 
-   return responseData as T;
- }
+  if (response.status === 204) {
+    return {} as T;
+  }
+
+  return responseData as T;
+}

@@ -10,8 +10,8 @@ export const UserDetail = ({ user }: UserDetailProps) => {
       <h2 className="text-2xl font-bold mt-6">User Detail</h2>
       <hr />
       <div className="mt-4">
-        <div>Name: {user?.name}</div>
-        <div>Username: {user?.username}</div>
+        <div>First name: {user?.first_name}</div>
+        <div>Last name: {user?.last_name}</div>
         <div>Email: {user?.email}</div>
         <div>Phone: {user?.phone}</div>
 
@@ -20,21 +20,7 @@ export const UserDetail = ({ user }: UserDetailProps) => {
 
         <div className="mt-4" />
         <div>
-          Address: {user?.address.city}, {user?.address.street},{" "}
-          {user?.address.suite}, {user?.address.zipcode}
-        </div>
-
-        <div>
-          Geo: {user?.address.geo.lat}, {user?.address.geo.lng}
-        </div>
-
-        <div className="mb-4" />
-        <hr />
-
-        <div className="mt-4" />
-        <div>
-          Company: {user?.company.name}, {user?.company.catchPhrase},{" "}
-          {user?.company.bs}
+          permissions: {user?.permissions.join(",")}
         </div>
       </div>
     </div>

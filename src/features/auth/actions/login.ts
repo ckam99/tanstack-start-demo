@@ -19,12 +19,11 @@ export const signInAction = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     try {
        const token = await axios.post<Token>(
-         `http://localhost:8080/auth/email/login`,
+         `auth/email/login`,
          {
            body: data,
            headers: {
              "Content-Type": "application/json",
-             "X-Role": "User",
            },
          }
        );

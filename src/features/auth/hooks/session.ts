@@ -8,6 +8,6 @@ export type AuthSession = {
 
 export function useAuthSession() {
   return useSession<AuthSession>({
-    password: "ChangeThisBeforeShippingToProdOrYouWillBeFired",
+    password: process.env.SESSION_SECRET_KEY || '',
   });
 }

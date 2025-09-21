@@ -19,7 +19,7 @@ function RouteComponent() {
       isLoading,
       isError,
       error,
-    } = useFetchUserQuery(parseInt(userId), initial);
+    } = useFetchUserQuery(userId, initial);
 
     if (isLoading) {
       return (

@@ -11,8 +11,10 @@ import appCss from '@/styles/app.css?url'
 import { ErrorLayout } from '@/components/layouts/ErrorLayout';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {  registerGlobalMiddleware } from '@tanstack/react-start';
-import { authMiddleware, loggingMiddleware } from '@/midlewares/middleware';
+import {  loggingMiddleware } from '@/midlewares/middleware';
 import { User } from '@/features/users/models/user';
+import { authMiddleware } from '@/midlewares/auth';
+import { ApiError } from '@/lib/axios';
 
 
 export interface RootContext {
@@ -43,6 +45,22 @@ export const Route = createRootRouteWithContext<RootContext>()({
   }),
   beforeLoad: () => ({ title: "TanStack Start" }),
   component: RootComponent,
+  errorComponent: ({error}) => {
+    let message =  `500 | ${error.message}`
+
+    if(error instanceof ApiError){
+      if(error.status === 401){
+        console.log("level 1");
+        
+      }
+      message = `${error.status} | ${error.message}`;
+    }
+    return (
+      <ErrorLayout>
+        <h1 className="mb-2 text-4xl font-bold text-teal-700">{message}</h1>
+      </ErrorLayout>
+    );
+  },
   notFoundComponent: () => (
     <ErrorLayout>
       <h1 className="mb-2 text-4xl font-bold text-teal-700">

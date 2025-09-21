@@ -1,31 +1,17 @@
 export interface User {
-  id: number;
+  id: number | string;
   first_name: string;
   last_name: string;
-  name: string;
-  username: string;
   email: string;
-  address: Address;
-  phone: string;
-  website: string;
-  company: Company;
+  birthday?: string;
+  phone?: string;
+  
+  permissions: Permission[];
+
 }
 
-export interface Address {
-  street: string;
-  suite: string;
-  city: string;
-  zipcode: string;
-  geo: Geo;
+export interface Permission {
+  perm: string
+  description: string
 }
 
-export interface Geo {
-  lat: string;
-  lng: string;
-}
-
-export interface Company {
-  name: string;
-  catchPhrase: string;
-  bs: string;
-}

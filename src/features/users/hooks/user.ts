@@ -4,7 +4,7 @@ import { User } from "../models/user";
 
 
 
-export const useFetchUserQuery = (userId: number, defaultValue?: User) => {
+export const useFetchUserQuery = (userId: string, defaultValue?: User) => {
   return useQuery({
     queryKey: ["user", userId],
     queryFn: () => fetchUserAction({ data: userId }),
