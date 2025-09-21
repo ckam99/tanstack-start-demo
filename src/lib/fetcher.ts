@@ -18,23 +18,62 @@ export const Fetch = {
     fetcher<T>(url, { ...options, method: "DELETE" }),
 };
 
- async function fetcher<T = any>(
-  url: string,
-  options: FetchOptions = {}
-): Promise<T> {
-  const { token, body, headers, ...rest } = options;
 
-  const finalHeaders: HeadersInit = {
-    "Content-Type": "application/json",
-    ...(headers || {}),
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-  const response = await fetch(url, {
-    headers: finalHeaders,
-    body: body ? JSON.stringify(body) : undefined,
-    credentials: "include",
-    ...rest,
-  });
+export class ApiError extends Error {
+  public status: number;
+  public data?: any;
 
-  return response.json();
+  constructor(message: string, status: number, data?: any) {
+    super(message);
+    this.status = status;
+    this.data = data;
+  }
 }
+
+ async function fetcher<T = any>(
+   url: string,
+   options: FetchOptions = {}
+ ): Promise<T> {
+   const { token, body, headers, ...rest } = options;
+
+   const finalHeaders: HeadersInit = {
+     "Content-Type": "application/json",
+     ...(headers || {}),
+     ...(token ? { Authorization: `Bearer ${token}` } : {}),
+   };
+
+   const response = await fetch(url, {
+     headers: finalHeaders,
+     body: body ? JSON.stringify(body) : undefined,
+     credentials: "include",
+     ...rest,
+   });
+
+   let responseData: any = null;
+
+   const isJson = response.headers
+     .get("content-type")
+     ?.includes("application/json");
+
+   if (response.status !== 204 && isJson) {
+     try {
+       responseData = await response.json();
+     } catch (err) {
+       responseData = null;
+     }
+   }
+
+   if (!response.ok) {
+     const message =
+      // responseData?.message || response.statusText || "Erreur API inconnue";
+       responseData?.message || "Erreur API inconnue";
+
+     throw new ApiError(message, response.status, responseData);
+   }
+
+   if (response.status === 204) {
+     return {} as T;
+   }
+
+   return responseData as T;
+ }

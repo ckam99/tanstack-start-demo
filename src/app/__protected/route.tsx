@@ -1,8 +1,21 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { checkAuthAction } from '@/features/auth/actions/auth';
+import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/__protected')({
+
+
+
+export const Route = createFileRoute("/__protected")({
+  beforeLoad: async ({location}) => {
+     const ctx = await checkAuthAction();
+     if (!ctx.authenticated) {
+       throw redirect({
+         to: "/auth/sign-in",
+         search: { redirect: location.href },
+       });
+     }
+  },
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
    return (

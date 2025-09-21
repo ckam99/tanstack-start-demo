@@ -21,7 +21,7 @@ import { Route as _protectedAboutRouteImport } from './app/__protected/about'
 import { Route as Custom_customIndexRouteImport } from './app/custom/__custom.index'
 import { Route as _protectedUsersIndexRouteImport } from './app/__protected/users/index'
 import { Route as _protectedProfileIndexRouteImport } from './app/__protected/profile/index'
-import { Route as _protectedUsersUseridRouteImport } from './app/__protected/users/$userid'
+import { Route as _protectedUsersUserIdRouteImport } from './app/__protected/users/$userId'
 
 const CustomRouteImport = createFileRoute('/custom')()
 
@@ -78,9 +78,9 @@ const _protectedProfileIndexRoute = _protectedProfileIndexRouteImport.update({
   path: '/profile/',
   getParentRoute: () => _protectedRouteRoute,
 } as any)
-const _protectedUsersUseridRoute = _protectedUsersUseridRouteImport.update({
-  id: '/users/$userid',
-  path: '/users/$userid',
+const _protectedUsersUserIdRoute = _protectedUsersUserIdRouteImport.update({
+  id: '/users/$userId',
+  path: '/users/$userId',
   getParentRoute: () => _protectedRouteRoute,
 } as any)
 
@@ -91,7 +91,7 @@ export interface FileRoutesByFullPath {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/custom': typeof Custom_customRouteWithChildren
   '/': typeof _protectedIndexRoute
-  '/users/$userid': typeof _protectedUsersUseridRoute
+  '/users/$userId': typeof _protectedUsersUserIdRoute
   '/profile': typeof _protectedProfileIndexRoute
   '/users': typeof _protectedUsersIndexRoute
   '/custom/': typeof Custom_customIndexRoute
@@ -103,7 +103,7 @@ export interface FileRoutesByTo {
   '/auth/sign-up': typeof AuthSignUpRoute
   '/custom': typeof Custom_customIndexRoute
   '/': typeof _protectedIndexRoute
-  '/users/$userid': typeof _protectedUsersUseridRoute
+  '/users/$userId': typeof _protectedUsersUserIdRoute
   '/profile': typeof _protectedProfileIndexRoute
   '/users': typeof _protectedUsersIndexRoute
 }
@@ -117,7 +117,7 @@ export interface FileRoutesById {
   '/custom': typeof CustomRouteWithChildren
   '/custom/__custom': typeof Custom_customRouteWithChildren
   '/__protected/': typeof _protectedIndexRoute
-  '/__protected/users/$userid': typeof _protectedUsersUseridRoute
+  '/__protected/users/$userId': typeof _protectedUsersUserIdRoute
   '/__protected/profile/': typeof _protectedProfileIndexRoute
   '/__protected/users/': typeof _protectedUsersIndexRoute
   '/custom/__custom/': typeof Custom_customIndexRoute
@@ -131,7 +131,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/custom'
     | '/'
-    | '/users/$userid'
+    | '/users/$userId'
     | '/profile'
     | '/users'
     | '/custom/'
@@ -143,7 +143,7 @@ export interface FileRouteTypes {
     | '/auth/sign-up'
     | '/custom'
     | '/'
-    | '/users/$userid'
+    | '/users/$userId'
     | '/profile'
     | '/users'
   id:
@@ -156,7 +156,7 @@ export interface FileRouteTypes {
     | '/custom'
     | '/custom/__custom'
     | '/__protected/'
-    | '/__protected/users/$userid'
+    | '/__protected/users/$userId'
     | '/__protected/profile/'
     | '/__protected/users/'
     | '/custom/__custom/'
@@ -247,11 +247,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _protectedProfileIndexRouteImport
       parentRoute: typeof _protectedRouteRoute
     }
-    '/__protected/users/$userid': {
-      id: '/__protected/users/$userid'
-      path: '/users/$userid'
-      fullPath: '/users/$userid'
-      preLoaderRoute: typeof _protectedUsersUseridRouteImport
+    '/__protected/users/$userId': {
+      id: '/__protected/users/$userId'
+      path: '/users/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof _protectedUsersUserIdRouteImport
       parentRoute: typeof _protectedRouteRoute
     }
   }
@@ -260,7 +260,7 @@ declare module '@tanstack/react-router' {
 interface _protectedRouteRouteChildren {
   _protectedAboutRoute: typeof _protectedAboutRoute
   _protectedIndexRoute: typeof _protectedIndexRoute
-  _protectedUsersUseridRoute: typeof _protectedUsersUseridRoute
+  _protectedUsersUserIdRoute: typeof _protectedUsersUserIdRoute
   _protectedProfileIndexRoute: typeof _protectedProfileIndexRoute
   _protectedUsersIndexRoute: typeof _protectedUsersIndexRoute
 }
@@ -268,7 +268,7 @@ interface _protectedRouteRouteChildren {
 const _protectedRouteRouteChildren: _protectedRouteRouteChildren = {
   _protectedAboutRoute: _protectedAboutRoute,
   _protectedIndexRoute: _protectedIndexRoute,
-  _protectedUsersUseridRoute: _protectedUsersUseridRoute,
+  _protectedUsersUserIdRoute: _protectedUsersUserIdRoute,
   _protectedProfileIndexRoute: _protectedProfileIndexRoute,
   _protectedUsersIndexRoute: _protectedUsersIndexRoute,
 }

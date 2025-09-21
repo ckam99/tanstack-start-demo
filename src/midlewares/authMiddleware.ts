@@ -1,4 +1,3 @@
-import { findAuthUserUseCase } from "@/features/users/usecases/fetch";
 import { createMiddleware } from "@tanstack/react-start";
 
 export const authMiddleware = createMiddleware({ type: "function" })
@@ -15,12 +14,20 @@ export const authMiddleware = createMiddleware({ type: "function" })
   })
   .server(async ({ next, context }) => {
     console.log("context in auth middleware", context);
-    const user = await findAuthUserUseCase({ token: context.token });
-
+    // let user: User | null = null;
+    // try {
+    //   user = await fetchAuthUserUseCase({ token: context.token });
+    // } catch (err) {
+    //     if (err instanceof ApiError) {
+    //       console.error("Erreur API", err.status, err.message, err.data);
+    //     } else {
+    //       console.error("Erreur inconnue", err);
+    //     }
+    // }
     return next({
       context: {
         token: context.token,
-        user
+        authenticated: !!context.token,
       },
     });
   });

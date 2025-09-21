@@ -1,30 +1,17 @@
-import { findUserUseCase } from '@/features/users/usecases/fetch';
-import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start';
 import { UserDetail } from '@/features/users/components/UserDetail';
 import { User } from '@/features/users/models/user';
 import { UserDetailSkeleton } from '@/features/users/components/UserDetailSkeleton';
 import { ArrowLeft } from 'lucide-react';
+import { useFetchUserQuery } from '@/features/users/hooks/user';
 
-export const Route = createFileRoute('/__protected/users/$userid')({
+export const Route = createFileRoute('/__protected/users/$userId')({
   component: RouteComponent,
 })
 
 
-const findUserById = createServerFn({ method: "GET" })
-  .validator((data: string) => data)
-  .handler(async (ctx) => {
-    const user = await findUserUseCase(Number(ctx.data), {});
-    if (!user) {
-      throw new Error("User not found");
-    }
-    return user;
-  });
-
-
 function RouteComponent() {
-   const { userid } = Route.useParams();
+   const { userId } = Route.useParams();
     const initial = Route.useLoaderData();
 
     const {
@@ -32,13 +19,7 @@ function RouteComponent() {
       isLoading,
       isError,
       error,
-    } = useQuery({
-      queryKey: ["user", userid],
-      queryFn: () => findUserById({ data: userid }),
-      initialData: initial,
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      refetchOnWindowFocus: false,
-    });
+    } = useFetchUserQuery(parseInt(userId), initial);
 
     if (isLoading) {
       return (
