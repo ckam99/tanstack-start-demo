@@ -3,12 +3,18 @@ import { axios, FetchOptions } from "@/lib/axios";
 import { createServerFn } from "@tanstack/react-start";
 import { useAuthSession } from "../hooks/session";
 import { authMiddleware } from "@/midlewares/auth";
+import { safeExecute } from "@/lib/utils";
 
 export const getLoggedUserAction = createServerFn()
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     return context.user;
   });
+
+export const checkLoggedUserAction = createServerFn().handler(async () =>
+  // safeExecute(() => fetchLoggedUserQuery())
+  fetchLoggedUserQuery()
+);
 
 export const logoutAction = createServerFn().handler(async () => {
   const session = await useAuthSession();

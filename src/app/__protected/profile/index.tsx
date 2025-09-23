@@ -16,6 +16,6 @@ function RouteComponent() {
 
   return <div className="p-5">
     {user?.email}
-    <div> <Link to="/logout" className='text-blue-500 hover:underline'>Log out</Link></div>
+    <div> <Link to="/profile/logout" className='text-blue-500 hover:underline'>Log out</Link></div>
     </div>;
 }

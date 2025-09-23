@@ -1,17 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { NestlyNavLink } from '../route';
 import { useFetchUsersQuery } from '@/features/users/hooks/user';
-import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { fetchUsersAction } from '@/features/users/actions/user';
+import { safeExecute } from '@/lib/utils';
 
 
 export const Route = createFileRoute("/__protected/users/")({
   component: Page,
-  // loader: async () => await fetchUsers(),
+  loader: async () => safeExecute(() => fetchUsersAction()),
   errorComponent: (props) => {
     return (
       <div className="p-4">
-        <h2 className="text-2xl font-bold">Error loading users</h2>
+        <h2 className="text-2xl font-bold">Error loading users </h2>
         <pre>{props.error.message}</pre>
       </div>
     );
@@ -20,13 +21,8 @@ export const Route = createFileRoute("/__protected/users/")({
 
 
 function Page() {
-
+  Route.useLoaderData()
   const { data, isLoading, isError, error, refetch } = useFetchUsersQuery();
-
-  useEffect(() => {
-    console.log("is fetch", error);
-    
-  },[error])
 
   return (
     <div className="block p-4">

@@ -48,8 +48,6 @@ async function fetcher<T = any>(
   if (!url.startsWith("/")) baseUrl += "/";
   baseUrl = `${baseUrl}${url}`;
 
-  console.log("API_URL axios", baseUrl);
-
   const response = await fetch(baseUrl, {
     headers: finalHeaders,
     body: body ? JSON.stringify(body) : undefined,

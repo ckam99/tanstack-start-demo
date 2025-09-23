@@ -1,50 +1,77 @@
-import { getLoggedUserAction } from '@/features/auth/actions/auth';
-import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
+import {
+  checkLoggedUserAction,
+  getLoggedUserAction,
+  logoutAction,
+} from "@/features/auth/actions/auth";
+import { ApiError } from "@/lib/axios";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  redirect,
+} from "@tanstack/react-router";
 import { User as IconUser } from "lucide-react";
 
-
 export const Route = createFileRoute("/__protected")({
-  beforeLoad: async ({location}) => {
-    const user = await getLoggedUserAction();
-    if (!user) {
-      throw redirect({
-        to: "/auth/sign-in",
-        search: { redirect: location.href !== "/profile" ? location.href  : "/"},
-      });
+  beforeLoad: async ({ location }) => {
+    // const user = await getLoggedUserAction();
+    // if (!user) {
+    //   throw redirect({
+    //     to: "/auth/sign-in",
+    //     search: { redirect: location.href !== "/profile" ? location.href  : "/"},
+    //   });
+    // }
+    try {
+      await checkLoggedUserAction();
+    } catch (error) {
+      if (error instanceof ApiError) {
+        if (error.status === 401) {
+          await logoutAction();
+          throw redirect({
+            to: "/auth/sign-in",
+            search: {
+              redirect: location.href !== "/profile" ? location.href : "/",
+            },
+          });
+        }
+      }
     }
   },
   component: RouteComponent,
-  loader: async ({}) => getLoggedUserAction()
+  loader: async ({}) => getLoggedUserAction(),
 });
 
 function RouteComponent() {
+  const authUser = Route.useLoaderData();
 
-  const authUser = Route.useLoaderData()
+  return (
+    <div className="flex h-screen w-screen">
+      <Sidebar />
+      <div className="flex-1 flex-wrap">
+        {/* TopBar */}
+        <div className="w-full flex">
+          {authUser && (
+            <div className="flex-1 flex items-center gap-5 justify-end  p-3">
+              <div className="flex items-center">
+                <IconUser />
+                <Link to="/profile/logout">
+                  {`${authUser.first_name} ${authUser.last_name}`}
+                </Link>
+              </div>
 
-   return (
-     <div className="flex h-screen w-screen">
-       <Sidebar />
-       <div className="flex-1 flex-wrap">
-         {/* TopBar */}
-         <div className="w-full flex">
-           {authUser && (
-             <div className="flex-1 flex items-center gap-5 justify-end  p-3">
-               <div className="flex items-center">
-                 <IconUser />
-                 <Link to="/profile">
-                   {authUser.name ||
-                     `${authUser.first_name} ${authUser.last_name}`}
-                 </Link>
-               </div>
-
-               <Link to="/profile/logout" className='text-blue-500 hover:underline'>Log out</Link>
-             </div>
-           )}
-         </div>
-         <Outlet />
-       </div>
-     </div>
-   );
+              <Link
+                to="/profile/logout"
+                className="text-blue-500 hover:underline"
+              >
+                Log out
+              </Link>
+            </div>
+          )}
+        </div>
+        <Outlet />
+      </div>
+    </div>
+  );
 }
 
 const Sidebar = () => {
@@ -60,7 +87,6 @@ const Sidebar = () => {
     </div>
   );
 };
-
 
 type NavLinkProps = React.ComponentProps<typeof Link>;
 

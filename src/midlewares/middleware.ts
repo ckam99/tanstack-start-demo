@@ -8,7 +8,7 @@ export const loggingMiddleware = createMiddleware({ type: "function" }).server(
      const ctx = context as unknown as AuthSession;
     console.log(
       "loggingMiddleware: authenticate user: ",
-      ctx.user?.email || ctx.user?.name
+      ctx.user?.email || ctx.user?.first_name
     );
    }catch(err){
     console.log("loggingMiddleware: reading context value: ", err);
